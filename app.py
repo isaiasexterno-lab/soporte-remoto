@@ -5,11 +5,9 @@ import os
 import signal
 from websockets.asyncio.server import serve
 
-# Salas activas: { id_sesion: {"host": ws, "pin": "123456", "viewer": ws_o_None} }
 ROOMS = {}
 
 def health_check(connection, request):
-    # Responde OK a las verificaciones HTTP de Render
     if request.path == "/healthz" or request.headers.get("Upgrade", "").lower() != "websocket":
         return connection.respond(http.HTTPStatus.OK, "Servidor Puente Activo\n")
 
@@ -17,7 +15,6 @@ async def handler(websocket):
     role = None
     room_id = None
     try:
-        # Primer mensaje obligatorio: registro de host o conexión de técnico
         raw = await asyncio.wait_for(websocket.recv(), timeout=15)
         data = json.loads(raw)
         role = data.get("role")
@@ -43,7 +40,7 @@ async def handler(websocket):
                 return
 
             if room["viewer"] is not None:
-                await websocket.send(json.dumps({"type": "error", "msg": "Ya hay un técnico conectado a este ID."}))
+                await websocket.send(json.dumps({"type": "error", "msg": "Ya hay un tecnico conectado a este ID."}))
                 return
 
             room["viewer"] = websocket
