@@ -56,7 +56,8 @@ async def handler(websocket):
     except Exception:
         pass
     finally:
-        if role == "host" and room_id in ROOMS:
+        if role == "host" and room_id in ROOMS and ROOMS[room_id].get("host") == websocket:
+        
             viewer = ROOMS[room_id].get("viewer")
             if viewer:
                 try:
